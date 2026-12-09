@@ -74,14 +74,7 @@ function initLightbox() {
    the current month by default and Prev/Next change the month; sample events
    only appear in December 2026, other months show their real calendar. */
 const MONTH_NAMES = ["January","February","March","April","May","June","July","August","September","October","November","December"];
-const EVENTS = [
-  { year: 2026, month: 11, date: 5,  job: "Sitting petitions",  time: "10am\u20132pm", town: "Nanaimo",   hours: "3\u20134 hrs",  what: "Sit at the petition table, greet people, explain the trail, and collect signatures.", bring: "A chair if you like, water, and warm clothes." },
-  { year: 2026, month: 11, date: 6,  job: "Pop up petitions",   time: "11am\u20131pm", town: "Ladysmith", hours: "1\u20132 hours", what: "Help run a pop-up petition table: set up, hand out flyers, collect signatures, take down.", bring: "Water and warm clothes. Tables and tents are provided." },
-  { year: 2026, month: 11, date: 12, job: "Sitting petitions",  time: "10am\u20132pm", town: "Cedar",     hours: "3\u20134 hrs",  what: "Sit at the petition table, greet people, explain the trail, and collect signatures.", bring: "A chair if you like, water, and warm clothes." },
-  { year: 2026, month: 11, date: 13, job: "Printing flyers",    time: "9am\u201312pm", town: "Nanaimo",   hours: "As needed",  what: "Help print flyers for the petition tables and community boards.", bring: "Nothing — printing supplies are provided." },
-  { year: 2026, month: 11, date: 19, job: "Pop up petitions",   time: "11am\u20131pm", town: "Nanaimo",   hours: "1\u20132 hours", what: "Help run a pop-up petition table: set up, hand out flyers, collect signatures, take down.", bring: "Water and warm clothes. Tables and tents are provided." },
-  { year: 2026, month: 11, date: 20, job: "Posting flyers",     time: "2pm\u20135pm",  town: "Cedar",     hours: "As needed",  what: "Post flyers and hang them in windows at shops, libraries, and community boards. Flyers only — not petitions.", bring: "Tape / pins if you have them." }
-];
+const EVENTS = [];
 let calYear, calMonth; // set in initCalendar from today's date
 
 function renderCalendar() {
