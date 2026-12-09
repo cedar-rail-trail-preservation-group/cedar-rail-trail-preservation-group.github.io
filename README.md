@@ -29,7 +29,7 @@ Sources and credits are in each photo caption. Permissions/credit for public use
 - Volunteer email alerts to the petition lead, and the admin sign-up list (sign-ups are saved in the visitor's browser only for now)
 - Mass email list, sending, and open/reply tracking
 - Analytics data (the dashboard shows this-browser-only demo counts for now)
-- Admin login — admins are Krystal and Paul McCulloch (others TBD). No credentials are set in this repo.
+- Admin login — no credentials are set in this repo.
 - The Cedar Rail AI video (Our Goal page video section is a placeholder player)
 
 ## Accuracy

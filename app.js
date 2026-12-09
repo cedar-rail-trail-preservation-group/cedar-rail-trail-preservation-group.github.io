@@ -177,7 +177,7 @@ function initAdmin() {
     e.preventDefault();
     document.getElementById("admin-login-msg").style.display = "block";
     document.getElementById("admin-login-msg").textContent =
-      "Admin login is not connected yet. Admins are Krystal and Paul McCulloch (others TBD). The dashboard below is a preview with placeholder data — no real volunteer data is shown.";
+      "Admin login is not connected yet. The dashboard below is a preview with placeholder data — no real volunteer data is shown.";
   });
   // Local, this-browser-only visit counting (demo analytics)
   const visits = JSON.parse(localStorage.getItem("crt-visits") || "{}");
