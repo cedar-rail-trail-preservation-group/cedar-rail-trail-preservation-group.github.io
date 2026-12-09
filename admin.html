@@ -4,73 +4,67 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Admin — Cedar Rail Trail Preservation Group</title>
+<meta name="description" content="Preserving the historic Cedar Rail Trail from the Morden mine to Boat Harbour — including the last 1 km from Holden Lake at risk from subdivision development.">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<div class="page-frame">
-  <div class="wrap">
-    <header class="site-header">
-      <div class="trees" aria-hidden="true"><span>&#127794;&#127794;</span></div>
-      <div>
-        <h1 class="site-title">CEDAR RAIL TRAIL<br><small>PRESERVATION GROUP</small></h1>
-      </div>
-    </header>
-    <nav class="nav-boxes" aria-label="Pages">
-      <a class="nav-box" href="stories.html">Stories</a>
-      <a class="nav-box" href="photos.html">Photos</a>
-      <a class="nav-box" href="volunteer.html">Volunteer</a>
-      <a class="nav-box" href="our-goal.html">Our Goal</a>
-    </nav>
-
-    <div class="content-box">
-      <span class="corner tl">&#10087;</span><span class="corner tr">&#10087;</span>
-      <span class="corner bl">&#10087;</span><span class="corner br">&#10087;</span>
-      <h2>Admin — Private</h2>
-      <div class="placeholder-note"><strong>Admin only.</strong> This page is for the group&rsquo;s admins. Admin login is not connected yet — do not share this page.</div>
-
-      <h3>Admin sign in</h3>
-      <form id="admin-login">
-        <label for="ad-name">Name</label>
-        <input id="ad-name" autocomplete="username">
-        <label for="ad-pass">Password</label>
-        <input id="ad-pass" type="password" autocomplete="current-password">
-        <p><button class="btn btn-small" type="submit">Sign in</button></p>
-        <div class="form-ok" id="admin-login-msg"></div>
-      </form>
-
-      <h3>Dashboard preview (placeholder data)</h3>
-      <div class="admin-grid">
-        <div class="admin-card"><h3>Website visits</h3><div class="stat" id="stat-visits">0</div><p>Visits counted in this browser only. Real analytics are not connected yet.</p></div>
-        <div class="admin-card"><h3>Volunteer sign-ups</h3><div class="stat" id="stat-signups">0</div><p>Sign-ups recorded in this browser only. The email alert to the petition lead is not connected yet.</p></div>
-        <div class="admin-card"><h3>Donation offers</h3><div class="stat" id="stat-donations">0</div><p>Donation offers recorded in this browser only.</p></div>
-        <div class="admin-card"><h3>Email list subscribers</h3><div class="stat" id="stat-subscribers">0</div><p>The mass email list is not connected yet.</p></div>
-      </div>
-
-      <h3>Volunteer sign-ups</h3>
-      <table class="admin-table">
-        <thead><tr><th>Event</th><th>Name</th><th>Email</th><th>Phone</th></tr></thead>
-        <tbody id="signup-rows"><tr><td colspan="4">No sign-ups recorded in this browser yet.</td></tr></tbody>
-      </table>
-      <p style="font-size:14px;">No volunteer personal data is published anywhere on this site. Sign-ups are only visible here, to admins.</p>
-
-      <h3>Mass email</h3>
-      <p>Send an email to everyone on the list, and track who opened it and who replied. <strong>Not connected yet</strong> — the email list and sending will be connected by the admin.</p>
-      <form id="mass-email-form">
-        <label for="mass-subject">Subject</label>
-        <input id="mass-subject">
-        <label for="mass-body">Message</label>
-        <textarea id="mass-body" rows="5"></textarea>
-        <p><button class="btn btn-small" type="submit">Save draft (preview only)</button></p>
-        <div class="form-ok" id="mass-ok"></div>
-      </form>
-
-      <h3>Analytics</h3>
-      <p>When connected, this dashboard will show: visitors per day / week / month, which pages they visit, how long they stay, where they came from (Facebook, Google, a shared link), what device they use, and which events, stories, and photos get the most clicks. No names — numbers only.</p>
-
-      <p style="margin-top:22px;"><a href="index.html">&larr; Back to the main page</a></p>
+<div class="mockup">
+  <img class="base" src="images/mockups/stories.webp" alt="Cedar Rail Trail Preservation Group page design — sage watercolour, Sitka trees, gold rail track, ornate gold frames">
+<a class="hotspot" style="left:12%;top:9%;width:56%;height:11%;" href="index.html" title="Home — Cedar Rail Trail Preservation Group">Home</a>
+  <a class="hotspot" style="left:17.8%;top:25%;width:12.8%;height:6%;" href="stories.html" title="Stories">Stories</a>
+  <a class="hotspot" style="left:38.4%;top:25%;width:12.6%;height:6%;" href="photos.html" title="Photos">Photos</a>
+  <a class="hotspot" style="left:59%;top:25%;width:13.2%;height:6%;" href="volunteer.html" title="Volunteer">Volunteer</a>
+  <a class="hotspot" style="left:79.8%;top:25%;width:12.6%;height:6%;" href="our-goal.html" title="Our Goal">Our Goal</a>
+  <aside class="panel" style="left:9.5%;top:44.5%;width:27%;height:33%;">
+    <h3 style="margin-top:0;">Admin</h3>
+    <ul style="list-style:none; margin:0; padding:0; line-height:2;">
+      <li><a href="#admin-login">Sign in</a></li>
+      <li><a href="#admin-dashboard">Dashboard</a></li>
+      <li><a href="#admin-signups">Sign-ups</a></li>
+      <li><a href="#admin-email">Mass email</a></li>
+      <li><a href="#admin-analytics">Analytics</a></li>
+    </ul>
+    <p style="font-size:0.9em;">Admin only. Do not share this page.</p>
+  </aside>
+  <div class="panel" style="left:35.5%;top:34%;width:53.5%;height:50%;">
+    <h2>Admin — Private</h2>
+    <div class="placeholder-note"><strong>Admin only.</strong> This page is for the group&rsquo;s admins. Admin login is not connected yet — do not share this page.</div>
+    <h3 id="admin-login">Admin sign in</h3>
+    <form id="admin-login-form">
+      <label for="ad-name">Name</label>
+      <input id="ad-name" autocomplete="username">
+      <label for="ad-pass">Password</label>
+      <input id="ad-pass" type="password" autocomplete="current-password">
+      <p><button class="btn btn-small" type="submit">Sign in</button></p>
+      <div class="form-ok" id="admin-login-msg"></div>
+    </form>
+    <h3 id="admin-dashboard">Dashboard preview (placeholder data)</h3>
+    <div class="admin-grid">
+      <div class="admin-card"><h3>Website visits</h3><div class="stat" id="stat-visits">0</div><p>Visits counted in this browser only. Real analytics are not connected yet.</p></div>
+      <div class="admin-card"><h3>Volunteer sign-ups</h3><div class="stat" id="stat-signups">0</div><p>Sign-ups recorded in this browser only. The email alert to the petition lead is not connected yet.</p></div>
+      <div class="admin-card"><h3>Donation offers</h3><div class="stat" id="stat-donations">0</div><p>Donation offers recorded in this browser only.</p></div>
+      <div class="admin-card"><h3>Email list subscribers</h3><div class="stat" id="stat-subscribers">0</div><p>The mass email list is not connected yet.</p></div>
     </div>
+    <h3 id="admin-signups">Volunteer sign-ups</h3>
+    <table class="admin-table">
+      <thead><tr><th>Event</th><th>Name</th><th>Email</th><th>Phone</th></tr></thead>
+      <tbody id="signup-rows"><tr><td colspan="4">No sign-ups recorded in this browser yet.</td></tr></tbody>
+    </table>
+    <p style="font-size:0.9em;">No volunteer personal data is published anywhere on this site. Sign-ups are only visible here, to admins.</p>
+    <h3 id="admin-email">Mass email</h3>
+    <p>Send an email to everyone on the list, and track who opened it and who replied. <strong>Not connected yet</strong> — the email list and sending will be connected by the admin.</p>
+    <form id="mass-email-form">
+      <label for="mass-subject">Subject</label>
+      <input id="mass-subject">
+      <label for="mass-body">Message</label>
+      <textarea id="mass-body" rows="5"></textarea>
+      <p><button class="btn btn-small" type="submit">Save draft (preview only)</button></p>
+      <div class="form-ok" id="mass-ok"></div>
+    </form>
+    <h3 id="admin-analytics">Analytics</h3>
+    <p>When connected, this dashboard will show: visitors per day / week / month, which pages they go to, how long they stay, where they came from (Facebook, Google, a shared link), what device they use, and which events, stories, and photos get the most clicks. No names — numbers only.</p>
+    <a class="back" href="index.html">&larr; Back to the main page</a>
   </div>
-  <footer>Cedar Rail Trail Preservation Group &middot; <a href="mailto:Cedar.rtp.info@gmail.com">Cedar.rtp.info@gmail.com</a></footer>
 </div>
 <script src="app.js"></script>
 </body>

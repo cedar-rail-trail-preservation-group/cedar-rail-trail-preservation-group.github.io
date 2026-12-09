@@ -68,31 +68,38 @@ function initLightbox() {
   lb.addEventListener("click", e => { if (e.target === lb) lb.classList.remove("open"); });
 }
 
-/* ---------- Volunteer calendar — December 2026 (SAMPLE events) ---------- */
-/* December 1, 2026 is a Tuesday. Event dates/times/towns below are SAMPLES —
-   real event dates will be added by the group. */
+/* ---------- Volunteer calendar (SAMPLE events, December 2026) ---------- */
+/* December 1, 2026 is a Tuesday (verified). Event dates/times/towns below are
+   SAMPLES — real event dates will be added by the group. The calendar renders
+   the current month by default and Prev/Next change the month; sample events
+   only appear in December 2026, other months show their real calendar. */
+const MONTH_NAMES = ["January","February","March","April","May","June","July","August","September","October","November","December"];
 const EVENTS = [
-  { date: 5,  job: "Sitting petitions",  time: "10am\u20132pm", town: "Nanaimo",   hours: "3\u20134 hrs",  what: "Sit at the petition table, greet people, explain the trail, and collect signatures.", bring: "A chair if you like, water, and warm clothes." },
-  { date: 6,  job: "Pop up petitions",   time: "11am\u20131pm", town: "Ladysmith", hours: "1\u20132 hours", what: "Help run a pop-up petition table: set up, hand out flyers, collect signatures, take down.", bring: "Water and warm clothes. Tables and tents are provided." },
-  { date: 12, job: "Sitting petitions",  time: "10am\u20132pm", town: "Cedar",     hours: "3\u20134 hrs",  what: "Sit at the petition table, greet people, explain the trail, and collect signatures.", bring: "A chair if you like, water, and warm clothes." },
-  { date: 13, job: "Printing flyers",    time: "9am\u201312pm", town: "Nanaimo",   hours: "As needed",  what: "Help print flyers for the petition tables and community boards.", bring: "Nothing — printing supplies are provided." },
-  { date: 19, job: "Pop up petitions",   time: "11am\u20131pm", town: "Nanaimo",   hours: "1\u20132 hours", what: "Help run a pop-up petition table: set up, hand out flyers, collect signatures, take down.", bring: "Water and warm clothes. Tables and tents are provided." },
-  { date: 20, job: "Posting flyers",     time: "2pm\u20135pm",  town: "Cedar",     hours: "As needed",  what: "Post flyers and hang them in windows at shops, libraries, and community boards. Flyers only — not petitions.", bring: "Tape / pins if you have them." }
+  { year: 2026, month: 11, date: 5,  job: "Sitting petitions",  time: "10am\u20132pm", town: "Nanaimo",   hours: "3\u20134 hrs",  what: "Sit at the petition table, greet people, explain the trail, and collect signatures.", bring: "A chair if you like, water, and warm clothes." },
+  { year: 2026, month: 11, date: 6,  job: "Pop up petitions",   time: "11am\u20131pm", town: "Ladysmith", hours: "1\u20132 hours", what: "Help run a pop-up petition table: set up, hand out flyers, collect signatures, take down.", bring: "Water and warm clothes. Tables and tents are provided." },
+  { year: 2026, month: 11, date: 12, job: "Sitting petitions",  time: "10am\u20132pm", town: "Cedar",     hours: "3\u20134 hrs",  what: "Sit at the petition table, greet people, explain the trail, and collect signatures.", bring: "A chair if you like, water, and warm clothes." },
+  { year: 2026, month: 11, date: 13, job: "Printing flyers",    time: "9am\u201312pm", town: "Nanaimo",   hours: "As needed",  what: "Help print flyers for the petition tables and community boards.", bring: "Nothing — printing supplies are provided." },
+  { year: 2026, month: 11, date: 19, job: "Pop up petitions",   time: "11am\u20131pm", town: "Nanaimo",   hours: "1\u20132 hours", what: "Help run a pop-up petition table: set up, hand out flyers, collect signatures, take down.", bring: "Water and warm clothes. Tables and tents are provided." },
+  { year: 2026, month: 11, date: 20, job: "Posting flyers",     time: "2pm\u20135pm",  town: "Cedar",     hours: "As needed",  what: "Post flyers and hang them in windows at shops, libraries, and community boards. Flyers only — not petitions.", bring: "Tape / pins if you have them." }
 ];
+let calYear, calMonth; // set in initCalendar from today's date
 
-function initCalendar() {
+function renderCalendar() {
   const grid = document.getElementById("calendar-grid");
   if (!grid) return;
-  const daysInMonth = 31, firstWeekday = 2; // Tue = 2 (Sun=0)
+  const title = document.getElementById("cal-title");
+  if (title) title.textContent = MONTH_NAMES[calMonth] + " " + calYear;
+  const daysInMonth = new Date(calYear, calMonth + 1, 0).getDate();
+  const firstWeekday = new Date(calYear, calMonth, 1).getDay(); // Sun=0
   let html = "<tr><th>Sun</th><th>Mon</th><th>Tue</th><th>Wed</th><th>Thu</th><th>Fri</th><th>Sat</th></tr>";
   let day = 1;
   for (let week = 0; week < 6 && day <= daysInMonth; week++) {
     html += "<tr>";
     for (let wd = 0; wd < 7; wd++) {
       if (week === 0 && wd < firstWeekday || day > daysInMonth) { html += "<td></td>"; continue; }
-      const ev = EVENTS.find(e => e.date === day);
+      const ev = EVENTS.find(e => e.year === calYear && e.month === calMonth && e.date === day);
       if (ev) {
-        html += `<td class="event" data-date="${day}"><span class="daynum">${day}</span><span class="ev"><b>${ev.job}</b><br>${ev.time}<br>${ev.town}</span></td>`;
+        html += `<td class="event" data-date="${day}"><span class="daynum">${day}</span><span class="ev"><b>${ev.job}</b><br><span style="white-space:nowrap">${ev.time}</span><br><span style="white-space:nowrap">${ev.town}</span></span></td>`;
       } else {
         html += `<td><span class="daynum">${day}</span></td>`;
       }
@@ -106,11 +113,23 @@ function initCalendar() {
   });
 }
 
+function initCalendar() {
+  const grid = document.getElementById("calendar-grid");
+  if (!grid) return;
+  const now = new Date();
+  calYear = now.getFullYear(); calMonth = now.getMonth();
+  renderCalendar();
+  const prev = document.getElementById("cal-prev");
+  const next = document.getElementById("cal-next");
+  if (prev) prev.addEventListener("click", () => { calMonth--; if (calMonth < 0) { calMonth = 11; calYear--; } renderCalendar(); });
+  if (next) next.addEventListener("click", () => { calMonth++; if (calMonth > 11) { calMonth = 0; calYear++; } renderCalendar(); });
+}
+
 let currentEvent = null;
 function openEventModal(date) {
-  currentEvent = EVENTS.find(e => e.date === date);
+  currentEvent = EVENTS.find(e => e.year === calYear && e.month === calMonth && e.date === date);
   if (!currentEvent) return;
-  document.getElementById("modal-title").textContent = `${currentEvent.job} — December ${date}, 2026`;
+  document.getElementById("modal-title").textContent = `${currentEvent.job} — ${MONTH_NAMES[calMonth]} ${date}, ${calYear}`;
   document.getElementById("modal-body").innerHTML =
     `<p><strong>Time:</strong> ${currentEvent.time} &nbsp; <strong>Town:</strong> ${currentEvent.town} &nbsp; <strong>Length:</strong> ${currentEvent.hours}</p>` +
     `<p>${currentEvent.what}</p><p><strong>What to bring:</strong> ${currentEvent.bring}</p>` +
@@ -131,7 +150,7 @@ function initVolunteer() {
   document.getElementById("signup-form").addEventListener("submit", e => {
     e.preventDefault();
     const data = {
-      event: currentEvent ? `${currentEvent.job} — Dec ${currentEvent.date}, 2026 (${currentEvent.town}, ${currentEvent.time})` : "General volunteering",
+      event: currentEvent ? `${currentEvent.job} — ${MONTH_NAMES[calMonth].slice(0,3)} ${currentEvent.date}, ${calYear} (${currentEvent.town}, ${currentEvent.time})` : "General volunteering",
       name: document.getElementById("su-name").value.trim(),
       email: document.getElementById("su-email").value.trim(),
       phone: document.getElementById("su-phone").value.trim(),
@@ -171,9 +190,8 @@ function initVolunteer() {
 
 /* ---------- Admin (placeholder — no real login yet) ---------- */
 function initAdmin() {
-  const form = document.getElementById("admin-login");
-  if (!form) return;
-  form.addEventListener("submit", e => {
+  const form = document.getElementById("admin-login-form");
+  if (form) form.addEventListener("submit", e => {
     e.preventDefault();
     document.getElementById("admin-login-msg").style.display = "block";
     document.getElementById("admin-login-msg").textContent =

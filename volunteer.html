@@ -4,121 +4,94 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Volunteer — Cedar Rail Trail Preservation Group</title>
+<meta name="description" content="Preserving the historic Cedar Rail Trail from the Morden mine to Boat Harbour — including the last 1 km from Holden Lake at risk from subdivision development.">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<div class="page-frame">
-  <div class="wrap">
-    <header class="site-header">
-      <div class="trees" aria-hidden="true"><span>&#127794;&#127794;</span></div>
-      <div>
-        <h1 class="site-title">CEDAR RAIL TRAIL<br><small>PRESERVATION GROUP</small></h1>
-      </div>
-    </header>
-    <nav class="nav-boxes" aria-label="Pages">
-      <a class="nav-box" href="stories.html">Stories</a>
-      <a class="nav-box" href="photos.html">Photos</a>
-      <a class="nav-box active" href="volunteer.html">Volunteer</a>
-      <a class="nav-box" href="our-goal.html">Our Goal</a>
-    </nav>
+<div class="mockup">
+  <img class="base" src="images/mockups/volunteer.webp" alt="Cedar Rail Trail Preservation Group page design — sage watercolour, Sitka trees, gold rail track, ornate gold frames">
 
-    <div class="content-box">
-      <span class="corner tl">&#10087;</span><span class="corner tr">&#10087;</span>
-      <span class="corner bl">&#10087;</span><span class="corner br">&#10087;</span>
-      <h2>Volunteer</h2>
-      <p>Click an event on the calendar to see the details, then tap <strong>&ldquo;Volunteer for this&rdquo;</strong> to sign up. The calendar shows the job, time, and town at a glance.</p>
-      <div class="placeholder-note"><strong>Sample events:</strong> the dates, times, and towns below are samples to show how the calendar works. Real event dates will be added by the group.</div>
-
-      <h3 class="cal-title">December 2026</h3>
-      <table class="calendar" id="calendar-grid" aria-label="December 2026 volunteer calendar"></table>
-
-      <h3>Volunteers Needed For</h3>
-      <ul class="vol-list">
-        <li><details><summary>Sitting petitions — 3&ndash;4 hrs</summary>
-          <ul><li>Set up the petition table</li><li>Greet people and explain the trail</li><li>Collect signatures</li><li>Hand out flyers</li></ul>
-          <p style="font-size:13px; font-style:italic;">Sub-tasks to be confirmed by the group.</p>
-        </details></li>
-        <li><details><summary>Pop up petitions — 1&ndash;2 hours</summary>
-          <ul><li>Set up the pop-up table</li><li>Hand out flyers</li><li>Collect signatures</li><li>Take down the pop-up table</li></ul>
-          <p style="font-size:13px; font-style:italic;">Sub-tasks to be confirmed by the group.</p>
-        </details></li>
-        <li>Printing flyers</li>
-        <li>Posting flyers</li>
-        <li>Take photos and videos of events</li>
-        <li>Talk to neighbours in Cedar, Nanaimo, and Ladysmith</li>
-        <li>Drive and deliver flyers to shops, libraries, and community boards, and hang in windows — flyers only, not petitions</li>
-        <li>Donate tables, tents, etc. (see below)</li>
-      </ul>
-      <p>No research by volunteers, and please do not walk on trails that are blocked — especially the last 1 km, which is private land. Volunteers do not get access to the group&rsquo;s Facebook page.</p>
-
-      <h3>Donate tables, tents, etc.</h3>
-      <p>Have a table, tent, or other pop-up supplies you can lend or donate? Tell us what you have and whether it is for one event, multiple events, or to donate permanently.</p>
-      <form id="donate-form">
-        <label>What can you donate or lend?</label>
-        <div class="radio-row" style="display:block; line-height:1.9;">
-          <label><input type="checkbox" name="item" value="Tables"> Tables</label><br>
-          <label><input type="checkbox" name="item" value="Tents / canopies"> Tents / canopies</label><br>
-          <label><input type="checkbox" name="item" value="Fold-up chairs"> Fold-up chairs</label><br>
-          <label><input type="checkbox" name="item" value="Canopy weights / sandbags"> Canopy weights / sandbags</label><br>
-          <label><input type="checkbox" name="item" value="Tablecloths"> Tablecloths</label><br>
-          <label><input type="checkbox" name="item" value="Clipboards and pens"> Clipboards and pens</label><br>
-          <label><input type="checkbox" name="item" value="Cooler / water bottles"> Cooler / water bottles</label><br>
-          <label><input type="checkbox" name="item" value="Sign / banner"> Sign / banner</label><br>
-          <label><input type="checkbox" name="item" value="Extension cord / power bank"> Extension cord / power bank</label><br>
-          <label><input type="checkbox" name="item" value="Wagon / dolly"> Wagon / dolly</label>
-        </div>
-        <label>For how long?</label>
-        <div class="radio-row">
-          <label><input type="radio" name="basis" value="One event"> One event</label>
-          <label><input type="radio" name="basis" value="Multiple events"> Multiple events</label>
-          <label><input type="radio" name="basis" value="Donate permanently"> Donate permanently</label>
-        </div>
-        <label for="dn-name">Your name</label>
-        <input id="dn-name" required>
-        <label for="dn-email">Your email</label>
-        <input id="dn-email" type="email" required>
-        <label for="dn-phone">Your phone</label>
-        <input id="dn-phone" type="tel">
-        <p><button class="btn btn-small" type="submit">Offer this donation</button></p>
-        <div class="form-ok" id="donate-ok"></div>
-      </form>
-
-      <h3>Sign up for updates</h3>
-      <p>Join the group&rsquo;s email list for news about petitions, events, and the trail.</p>
-      <form id="subscribe-form">
-        <label for="sub-name">Your name</label>
-        <input id="sub-name" required>
-        <label for="sub-email">Your email</label>
-        <input id="sub-email" type="email" required>
-        <p><button class="btn btn-small" type="submit">Sign up</button></p>
-        <div class="form-ok" id="subscribe-ok">Thank you — you are on the list. (Note: the email list is not connected yet — this is saved in this browser only for now.)</div>
-      </form>
-
-      <p style="margin-top:22px;"><a href="index.html">&larr; Back to the main page</a></p>
-    </div>
+  <div class="panel" style="left:14%;top:10.5%;width:77%;height:41%;">
+    <div class="cal-nav"><button class="btn btn-small cal-btn" id="cal-prev" type="button" aria-label="Previous month">&larr; Prev</button><h3 class="cal-title" id="cal-title">December 2026</h3><button class="btn btn-small cal-btn" id="cal-next" type="button" aria-label="Next month">Next &rarr;</button></div>
+    <table class="calendar" id="calendar-grid" aria-label="Volunteer calendar"></table>
+    <p style="font-size:0.85em; margin-top:0.6em;">Click an event on the calendar to see the details, then tap &ldquo;Volunteer for this&rdquo; to sign up. The calendar shows the job, time, and town at a glance.</p>
+    <p style="font-size:0.85em;"><strong>Sample events:</strong> the dates, times, and towns are samples to show how the calendar works. Real event dates will be added by the group.</p>
   </div>
-  <footer>Cedar Rail Trail Preservation Group &middot; <a href="mailto:Cedar.rtp.info@gmail.com">Cedar.rtp.info@gmail.com</a> &middot; <a href="admin.html">Admin</a></footer>
-</div>
-
-<!-- Event pop-up -->
-<div class="modal" id="event-modal" role="dialog" aria-modal="true">
-  <div class="modal-card">
-    <button class="close" aria-label="Close">&times;</button>
-    <h2 id="modal-title"></h2>
-    <div id="modal-body"></div>
-    <p><button class="btn" id="volunteer-btn">Volunteer for this</button></p>
-    <div id="signup-form-wrap" style="display:none;">
-      <form id="signup-form">
-        <label for="su-name">Your name</label>
-        <input id="su-name" required>
-        <label for="su-email">Your email</label>
-        <input id="su-email" type="email" required>
-        <label for="su-phone">Your phone</label>
-        <input id="su-phone" type="tel">
-        <p><button class="btn btn-small" type="submit">Sign me up</button></p>
-      </form>
+  <div class="panel" style="left:22%;top:52.5%;width:67.5%;height:40.5%;">
+    <h2>Volunteers Needed For</h2>
+    <ul class="vol-list">
+      <li><details><summary>Sitting petitions — 3&ndash;4 hrs</summary><p style="font-size:0.9em; font-style:italic;">Sub-tasks to be confirmed by the group.</p></details></li>
+      <li><details><summary>Pop up petitions — 1&ndash;2 hours</summary><p style="font-size:0.9em; font-style:italic;">Sub-tasks to be confirmed by the group.</p></details></li>
+      <li>Printing flyers</li>
+      <li>Posting flyers</li>
+      <li>Take photos and videos of events</li>
+      <li>Talk to neighbours in Cedar, Nanaimo, and Ladysmith</li>
+      <li>Drive and deliver flyers to shops, libraries, and community boards, and hang in windows — flyers only, not petitions</li>
+      <li>Donate tables, tents, etc. (see below)</li>
+    </ul>
+    <p>No research by volunteers, and please do not walk on trails that are blocked — especially the last 1 km, which is private land. Volunteers do not get access to the group&rsquo;s Facebook page.</p>
+    <h3>Donate tables, tents, etc.</h3>
+    <p>Have a table, tent, or other pop-up supplies you can lend or donate? Tell us what you have and whether it is for one event, multiple events, or to donate permanently.</p>
+    <form id="donate-form">
+      <label>What can you donate or lend?</label>
+      <div class="radio-row" style="display:block; line-height:1.9;">
+        <label><input type="checkbox" name="item" value="Tables"> Tables</label><br>
+        <label><input type="checkbox" name="item" value="Tents / canopies"> Tents / canopies</label><br>
+        <label><input type="checkbox" name="item" value="Fold-up chairs"> Fold-up chairs</label><br>
+        <label><input type="checkbox" name="item" value="Canopy weights / sandbags"> Canopy weights / sandbags</label><br>
+        <label><input type="checkbox" name="item" value="Tablecloths"> Tablecloths</label><br>
+        <label><input type="checkbox" name="item" value="Clipboards and pens"> Clipboards and pens</label><br>
+        <label><input type="checkbox" name="item" value="Cooler / water bottles"> Cooler / water bottles</label><br>
+        <label><input type="checkbox" name="item" value="Sign / banner"> Sign / banner</label><br>
+        <label><input type="checkbox" name="item" value="Extension cord / power bank"> Extension cord / power bank</label><br>
+        <label><input type="checkbox" name="item" value="Wagon / dolly"> Wagon / dolly</label>
+      </div>
+      <label>For how long?</label>
+      <div class="radio-row">
+        <label><input type="radio" name="basis" value="One event"> One event</label>
+        <label><input type="radio" name="basis" value="Multiple events"> Multiple events</label>
+        <label><input type="radio" name="basis" value="Donate permanently"> Donate permanently</label>
+      </div>
+      <label for="dn-name">Your name</label>
+      <input id="dn-name" required>
+      <label for="dn-email">Your email</label>
+      <input id="dn-email" type="email" required>
+      <label for="dn-phone">Your phone</label>
+      <input id="dn-phone" type="tel">
+      <p><button class="btn btn-small" type="submit">Offer this donation</button></p>
+      <div class="form-ok" id="donate-ok"></div>
+    </form>
+    <h3>Sign up for updates</h3>
+    <p>Join the group&rsquo;s email list for news about petitions, events, and the trail.</p>
+    <form id="subscribe-form">
+      <label for="sub-name">Your name</label>
+      <input id="sub-name" required>
+      <label for="sub-email">Your email</label>
+      <input id="sub-email" type="email" required>
+      <p><button class="btn btn-small" type="submit">Sign up</button></p>
+      <div class="form-ok" id="subscribe-ok">Thank you — you are on the list. (Note: the email list is not connected yet — this is saved in this browser only for now.)</div>
+    </form>
+    <a class="back" href="index.html">&larr; Back to the main page</a>
+  </div>
+  <div class="modal" id="event-modal" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <button class="close" aria-label="Close">&times;</button>
+      <h2 id="modal-title"></h2>
+      <div id="modal-body"></div>
+      <p><button class="btn" id="volunteer-btn">Volunteer for this</button></p>
+      <div id="signup-form-wrap" style="display:none;">
+        <form id="signup-form">
+          <label for="su-name">Your name</label>
+          <input id="su-name" required>
+          <label for="su-email">Your email</label>
+          <input id="su-email" type="email" required>
+          <label for="su-phone">Your phone</label>
+          <input id="su-phone" type="tel">
+          <p><button class="btn btn-small" type="submit">Sign me up</button></p>
+        </form>
+      </div>
+      <div class="form-ok" id="signup-ok"></div>
     </div>
-    <div class="form-ok" id="signup-ok"></div>
   </div>
 </div>
 <script src="app.js"></script>
