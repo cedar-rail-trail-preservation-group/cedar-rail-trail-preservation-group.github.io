@@ -107,10 +107,10 @@ body.home-full .mockup {
 
 /* ---- Shared functional styles (inside panels) ---- */
 .placeholder-note {
-  background: #fff8d6; border: 1px dashed var(--gold); border-radius: 6px;
-  padding: 8px 10px; font-size: 0.85em; line-height: 1.45; margin: 0 0 1em;
+  background: transparent; border: 0;
+  padding: 0; font-size: 0.85em; font-style: italic; line-height: 1.45; margin: 0 0 1em;
 }
-.audio-player { display: flex; align-items: center; gap: 10px; background: transparent; border: 1px solid var(--gold); border-radius: 40px; padding: 8px 14px; margin-bottom: 14px; }
+.audio-player { display: flex; align-items: center; gap: 10px; background: transparent; border: 0; padding: 8px 0; margin-bottom: 14px; }
 .play-btn { width: 44px; height: 44px; border-radius: 50%; border: 2px solid var(--gold); background: radial-gradient(circle at 35% 30%, var(--gold-pale), var(--gold)); color: #fff; font-size: 18px; cursor: pointer; flex: 0 0 auto; }
 .progress { flex: 1; height: 9px; background: rgba(176,141,46,0.3); border-radius: 5px; overflow: hidden; }
 .progress > div { height: 100%; width: 0%; background: var(--gold); }
@@ -119,11 +119,11 @@ body.home-full .mockup {
 .stories-layout { display: grid; grid-template-columns: 1fr; gap: 12px; }
 .story-sidebar ul { list-style: none; margin: 0; padding: 0; }
 .story-sidebar li { padding: 7px 6px; border-bottom: 1px solid rgba(176,141,46,0.35); cursor: pointer; font-size: 0.95em; }
-.story-sidebar li:hover { background: #f3e9c8; }
-.story-sidebar li.active { background: #ecd98a; font-weight: bold; }
+.story-sidebar li:hover { background: transparent; }
+.story-sidebar li.active { background: transparent; font-weight: bold; border-left: 3px solid var(--gold); }
 
 .photo-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
-.photo-card { margin: 0; background: transparent; padding: 8px 8px 4px; border: 1px solid rgba(176,141,46,0.5); box-shadow: 0 4px 12px rgba(0,0,0,0.12); cursor: pointer; }
+.photo-card { margin: 0; background: transparent; padding: 0 0 4px; border: 0; box-shadow: none; cursor: pointer; }
 .photo-card img { width: 100%; height: 150px; object-fit: cover; display: block; border: 1px solid var(--gold); }
 .photo-card figcaption { font-size: 0.82em; line-height: 1.45; padding: 7px 3px 5px; }
 .photo-card figcaption strong { display: block; font-size: 1.05em; color: var(--dark-green); }
@@ -139,9 +139,9 @@ body.home-full .mockup {
 .cal-btn { flex: 0 0 auto; }
 .calendar { width: 100%; border-collapse: collapse; table-layout: fixed; background: transparent; margin-top: 8px; }
 .calendar th, .calendar td { border: 1px solid var(--gold); padding: 4px; vertical-align: top; width: 14.28%; height: 52px; font-size: clamp(9px, 1.7cqw, 14px); }
-.calendar th { background: #f3e9c8; font-size: clamp(9px, 1.7cqw, 14px); text-align: center; }
+.calendar th { background: transparent; font-size: clamp(9px, 1.7cqw, 14px); text-align: center; }
 .calendar td .daynum { font-weight: bold; }
-.calendar td.event { background: #f0dfa0; cursor: pointer; }
+.calendar td.event { background: rgba(201,162,39,0.18); cursor: pointer; }
 .calendar td.event:hover { background: #e8c96a; }
 .calendar td.event .ev { display: block; font-size: clamp(8px, 1.45cqw, 12px); line-height: 1.3; margin-top: 2px; word-break: normal; overflow-wrap: break-word; }
 .calendar td.event .ev b { color: var(--dark-green); }
