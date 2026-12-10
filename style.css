@@ -24,13 +24,24 @@ body {
   background: var(--dark-green-2);
 }
 
-/* ---- The mockup page: image fills the page at its true 3:4 aspect ---- */
+/* ---- Sub-pages, written properly: the design image is the header,
+   real content flows below it in normal page order. No overlay panels,
+   no absolute content boxes on top of a picture. ---- */
+
 .mockup {
   position: relative;
-  width: min(100vw, calc(100svh * 1376 / 1824));
+  width: min(100vw, 880px);
   margin: 0 auto;
-  aspect-ratio: 1376 / 1824;
+  background: #c8d6c0;
+  min-height: 100vh;
   container-type: inline-size;
+}
+.sub-header { position: relative; }
+.sub-header > img.base {
+  position: static;
+  display: block;
+  width: 100%;
+  height: auto;
 }
 /* ---- Main page: the design IS the screen, no extra green bar below ---- */
 body.home-full { background: #c8d6c0; }
@@ -50,11 +61,14 @@ body.home-full .mockup {
   white-space: nowrap;
 }
 .mockup > img.base {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+body.home-full .mockup > img.base {
   position: absolute;
   inset: 0;
-  width: 100%;
   height: 100%;
-  display: block;
 }
 
 /* ---- Transparent clickable hotspots over the mockup's own boxes ---- */
@@ -77,14 +91,14 @@ body.home-full .mockup {
 
 /* ---- Real content panels: cream, inside the mockup's content box ---- */
 .panel {
-  position: absolute;
-  z-index: 2;
-  background: transparent;
-  overflow-y: auto;
-  overflow-x: hidden;
-  padding: 2.5% 3%;
-  font-size: clamp(11px, 2.1cqw, 18px);
-  line-height: 1.5;
+  position: static;
+  z-index: 1;
+  background: var(--cream);
+  overflow: visible;
+  padding: 22px 24px;
+  margin: 16px 4% 28px;
+  font-size: clamp(14px, 2.1cqw, 18px);
+  line-height: 1.55;
   scrollbar-width: thin;
   scrollbar-color: var(--gold) transparent;
 }
