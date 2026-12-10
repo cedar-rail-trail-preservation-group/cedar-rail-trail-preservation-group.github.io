@@ -36,7 +36,7 @@ body {
   min-height: 100vh;
   container-type: inline-size;
 }
-.sub-header { position: relative; }
+.sub-header { position: relative; aspect-ratio: 1376 / 560; background: #c8d6c0; }
 .sub-header > img.base {
   position: static;
   display: block;
