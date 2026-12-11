@@ -2,7 +2,7 @@
 
 Static website for the Cedar Rail Trail Preservation Group, preserving the historic rail trail from the Morden mine to Boat Harbour — including the last 1 km from Holden Lake at risk from subdivision development.
 
-Live site: GitHub Pages (enable in repo Settings → Pages → Deploy from branch `main`, folder `/ (root)`).
+Local only — do NOT publish, do NOT enable GitHub Pages, do NOT push to GitHub. Open the files locally to preview.
 
 ## Pages
 
@@ -28,7 +28,7 @@ Sources and credits are in each photo caption. Permissions/credit for public use
 - Sub-tasks inside the Sitting petitions / Pop up petitions drop-downs (to be confirmed)
 - Volunteer email alerts to the petition lead, and the admin sign-up list (sign-ups are saved in the visitor's browser only for now)
 - Mass email list, sending, and open/reply tracking
-- Analytics data (the dashboard shows this-browser-only demo counts for now)
+- Analytics data — real counts, like the colouring apps: the site sends anonymous events (page views, referral, device, time on page, clicks) to the shared Colouring Book Analytics web app with book "cedar", which stores them on the "cedar" tab of the Colouring Book Analytics Sheet, and admin.html reads them back (cedar rows only) and shows them in plain English. No new script was needed — the colouring web app was already deployed and authorised since 2026-11-05, which is also why no authorisation warning came up. The unused standalone Cedar script is kept in ~/workspace/cedar-rail-analytics/cedar-analytics-apps-script.js for reference; the separate "Cedar Rail Trail Analytics" Sheet is not used.
 - Admin login — no credentials are set in this repo.
 - The Cedar Rail AI video (Our Goal page video section is a placeholder player)
 

@@ -41,9 +41,9 @@
       <p><button class="btn btn-small" type="submit">Sign in</button></p>
       <div class="form-ok" id="admin-login-msg"></div>
     </form>
-    <h3 id="admin-dashboard">Dashboard preview (placeholder data)</h3>
+    <h3 id="admin-dashboard">Dashboard</h3>
     <div class="admin-grid">
-      <div class="admin-card"><h3>Website visits</h3><div class="stat" id="stat-visits">0</div><p>Visits counted in this browser only. Real analytics are not connected yet.</p></div>
+      <div class="admin-card"><h3>Website visits</h3><div class="stat" id="stat-visits">—</div><p>Real visits from the analytics Sheet, in the time range chosen below. See Analytics.</p></div>
       <div class="admin-card"><h3>Volunteer sign-ups</h3><div class="stat" id="stat-signups">0</div><p>Sign-ups recorded in this browser only. The email alert to the petition lead is not connected yet.</p></div>
       <div class="admin-card"><h3>Donation offers</h3><div class="stat" id="stat-donations">0</div><p>Donation offers recorded in this browser only.</p></div>
       <div class="admin-card"><h3>Email list subscribers</h3><div class="stat" id="stat-subscribers">0</div><p>The mass email list is not connected yet.</p></div>
@@ -65,7 +65,30 @@
       <div class="form-ok" id="mass-ok"></div>
     </form>
     <h3 id="admin-analytics">Analytics</h3>
-    <p>When connected, this dashboard will show: visitors per day / week / month, which pages they go to, how long they stay, where they came from (Facebook, Google, a shared link), what device they use, and which events, stories, and photos get the most clicks. No names — numbers only.</p>
+    <p id="analytics-status">Loading…</p>
+    <p>
+      <button class="btn btn-small" type="button" data-an-days="7">Last 7 days</button>
+      <button class="btn btn-small" type="button" data-an-days="30">Last 30 days</button>
+      <button class="btn btn-small" type="button" data-an-days="0">All time</button>
+    </p>
+    <p id="an-summary" style="font-size:1.05em;">No analytics to show yet.</p>
+    <div class="admin-grid">
+      <div class="admin-card"><h3>Visits today</h3><div class="stat" id="an-today">—</div></div>
+      <div class="admin-card"><h3>Visits, last 7 days</h3><div class="stat" id="an-week">—</div></div>
+      <div class="admin-card"><h3>Visits, this month</h3><div class="stat" id="an-month">—</div></div>
+      <div class="admin-card"><h3>Different browsers</h3><div class="stat" id="an-unique">—</div><p>First visits in the chosen time range. Anonymous counts only — no names.</p></div>
+      <div class="admin-card"><h3>Page visits in range</h3><div class="stat" id="an-total">—</div></div>
+      <div class="admin-card"><h3>Average time on a page</h3><div class="stat" id="an-avgtime">—</div></div>
+    </div>
+    <h3>Which pages they go to</h3>
+    <div id="an-pages"><p>No counts yet.</p></div>
+    <h3>Where they came from</h3>
+    <div id="an-referral"><p>No counts yet.</p></div>
+    <h3>What device they use</h3>
+    <div id="an-device"><p>No counts yet.</p></div>
+    <h3>Most clicked</h3>
+    <div id="an-clicks"><p>No counts yet.</p></div>
+    <p style="font-size:0.9em;">Counts only — no names, no email addresses, no personal information. The raw counts live in the Colouring Book Analytics Google Sheet, on the "cedar" tab, alongside the colouring apps' own tabs. Test counts are never included in the numbers above.</p>
     <a class="back" href="index.html">&larr; Back to the main page</a>
   </div>
 </div>
