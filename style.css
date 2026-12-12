@@ -101,7 +101,22 @@ body.home-full .mockup > img.base {
   line-height: 1.55;
   scrollbar-width: thin;
   scrollbar-color: var(--gold) transparent;
+  /* Ornate gold frame, matching the mockup's gold frames */
+  border: 3px double var(--gold);
+  outline: 1px solid var(--gold);
+  outline-offset: 5px;
+  box-shadow: inset 0 0 0 1px var(--cream), inset 0 0 0 4px rgba(176,141,46,0.45);
 }
+/* Story list: scrollable again, with a gold scroll bar */
+.story-sidebar {
+  max-height: 210px;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: var(--gold) transparent;
+}
+.story-sidebar::-webkit-scrollbar { width: 8px; }
+.story-sidebar::-webkit-scrollbar-track { background: transparent; }
+.story-sidebar::-webkit-scrollbar-thumb { background: var(--gold); border-radius: 4px; }
 .panel h2 { font-size: clamp(16px, 3.1cqw, 28px); color: var(--dark-green); margin: 0 0 0.4em; text-align: center; }
 .panel h3 { font-size: clamp(13px, 2.5cqw, 22px); color: var(--dark-green); margin: 1em 0 0.35em; }
 .panel p { margin: 0 0 0.7em; }
